@@ -3,48 +3,66 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Xendit\Xendit; // Tetap gunakan ini untuk set API Key
-use Xendit\Invoice; // Kita panggil class Invoice secara spesifik
+use Midtrans\Config;
+use Midtrans\Snap;
 
 class PaymentController extends Controller
 {
     public function __construct()
     {
-        // Cara set API Key untuk Xendit v2.x
-        Xendit::setApiKey(env('XENDIT_API_KEY'));
+        // Konfigurasi Midtrans dari .env
+        Config::$serverKey = env('MIDTRANS_SERVER_KEY');
+        Config::$isProduction = env('MIDTRANS_IS_PRODUCTION', false);
+        Config::$isSanitized = true;
+        Config::$is3ds = true;
     }
 
     public function createTransaction(Request $request)
     {
-        // Data kelas (sebaiknya disimpan di database)
+        // Data kelas dan harga
         $kelasData = [
-            'webdev' => ['judul' => 'Kelas Online Web Development', 'harga' => 800000],
-            'datasci' => ['judul' => 'Kelas Offline Data Science', 'harga' => 4000000],
+            'webdev' => [
+                'judul' => 'Kelas Online Web Development',
+                'harga' => 800000
+            ],
+            'datasci' => [
+                'judul' => 'Kelas Offline Data Science',
+                'harga' => 4000000
+            ],
         ];
 
-        // Validasi untuk memastikan kelasId ada
-        if (!isset($kelasData[$request->kelasId])) {
+        // Validasi ID kelas
+        $kelasId = $request->kelasId;
+        if (!isset($kelasData[$kelasId])) {
             return response()->json(['error' => 'Kelas tidak valid.'], 404);
         }
-        
-        $kelas = $kelasData[$request->kelasId];
 
-        // Buat parameter untuk Xendit Invoice
+        $kelas = $kelasData[$kelasId];
+
+        // Parameter transaksi Midtrans
         $params = [
-            'external_id' => 'QUANTUM-' . time(),
-            'amount' => $kelas['harga'],
-            'payer_email' => $request->email,
-            'description' => 'Pembayaran untuk ' . $kelas['judul'],
-            'success_redirect_url' => url('/'),
+            'transaction_details' => [
+                'order_id' => 'QUANTUM-' . time(),
+                'gross_amount' => $kelas['harga'],
+            ],
+            'customer_details' => [
+                'first_name' => $request->name,
+                'email' => $request->email,
+            ],
+            'item_details' => [[
+                'id' => $kelasId,
+                'price' => $kelas['harga'],
+                'quantity' => 1,
+                'name' => $kelas['judul'],
+            ]],
+            'callbacks' => [
+                'finish' => url('/'), // Ganti jika ada halaman finish khusus
+            ],
         ];
 
         try {
-            // Cara membuat Invoice di Xendit v2.x
-            $invoice = Invoice::create($params);
-            
-            // Kembalikan URL pembayaran ke frontend
-            return response()->json(['invoice_url' => $invoice['invoice_url']]);
-
+            $snapToken = Snap::getSnapToken($params);
+            return response()->json(['snap_token' => $snapToken]);
         } catch (\Exception $e) {
             return response()->json(['error' => $e->getMessage()], 500);
         }

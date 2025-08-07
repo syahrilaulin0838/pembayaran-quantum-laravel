@@ -1,40 +1,28 @@
-<section class="team-section" style="text-align: center; padding: 80px 20px; background: #f9f9f9;">
-    <div class="container">
-        <h2 data-aos="fade-up" class="section-title">Tim Pengajar Kami</h2>
-        <p data-aos="fade-up" data-aos-delay="100" class="section-subtitle">
-            Mentor-mentor kami merupakan praktisi industri yang berpengalaman dan berdedikasi membimbing Anda dari nol hingga mahir.
-        </p>
+<section id="team-section" class="team-section" style="text-align: center; padding: 60px 0;">
+  <div class="container">
+    <h2>Mentor kami</h2>
+    <div class="team-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 40px;">
+      
+      <div class="team-member">
+        <img src="{{ asset('assets/img/tomi.png') }}" alt="Ahmad Rohman Juniedi">
+        <h5>tomi sudiarno</h5>
+        <p class="team-role">Teknisi Magic Service</p>
+        <p class="team-desc">Ahmad adalah teknisi profesional dengan pengalaman lebih dari 5 tahun dalam bidang elektronik dan perbaikan perangkat digital.</p>
+      </div>
 
-        <div class="team-grid">
-            <!-- Mentor 1 -->
-            <div class="team-card" data-aos="fade-up" data-aos-delay="200">
-                <div class="team-img">
-                    <img src="{{ asset('assets/img/team1.jpg') }}" alt="Ahmad R.">
-                </div>
-                <h3 class="team-name">TOMI SUDIARNO</h3>
-                <p class="team-role">Pakar Embedded System</p>
-                <p class="team-desc">Berpengalaman 10+ tahun di bidang mikrokontroler dan sistem tertanam, aktif mengembangkan produk industri.</p>
-            </div>
+      <div class="team-member">
+        <img src="{{ asset('assets/img/ika.png') }}" alt="Budi Santoso">
+        <h5>ika fitrianingsih</h5>
+        <p class="team-role">Instruktur Desain Grafis</p>
+        <p class="team-desc">Budi ahli dalam desain grafis dan telah mengajar lebih dari 100 siswa dalam bidang ini.</p>
+      </div>
+      <div class="team-member">
+        <img src="{{ asset('assets/img/juni.png') }}" alt="Gita Rahma">
+        <h5>AHMAD ROHMAN JUNIEDI</h5>
+        <p class="team-role">Content Creator</p>
+        <p class="team-desc">Gita ahli membuat konten edukatif dan promosi di berbagai platform sosial media.</p>
+      </div>
 
-            <!-- Mentor 2 -->
-            <div class="team-card" data-aos="fade-up" data-aos-delay="300">
-                <div class="team-img">
-                    <img src="{{ asset('assets/img/team2.jpg') }}" alt="Siti Lestari">
-                </div>
-                <h3 class="team-name">Siti Lestari</h3>
-                <p class="team-role">Instruktur IoT & AI</p>
-                <p class="team-desc">Ahli dalam integrasi IoT dan kecerdasan buatan, fokus pada solusi teknologi masa depan untuk smart device.</p>
-            </div>
-
-            <!-- Mentor 3 -->
-            <div class="team-card" data-aos="fade-up" data-aos-delay="400">
-                <div class="team-img">
-                    <img src="{{ asset('assets/img/team3.jpg') }}" alt="Budi S.">
-                </div>
-                <h3 class="team-name">Budi S.</h3>
-                <p class="team-role">Spesialis Rangkaian Elektronika</p>
-                <p class="team-desc">Memiliki pengalaman luas dalam perancangan dan perakitan sirkuit elektronik, serta aktif mengajar sejak 2015.</p>
-            </div>
-        </div>
     </div>
+  </div>
 </section>

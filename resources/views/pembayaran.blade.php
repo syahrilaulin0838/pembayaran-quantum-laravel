@@ -9,10 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}" />
-
-  <script type="text/javascript"
-    src="https://app.sandbox.xendit.co/snap/snap.js"
-    data-client-key="{{ env('XENDIT_CLIENT_KEY') }}"></script>
+  <script src="https://app.sandbox.midtrans.com/snap/snap.js"
+        data-client-key="{{ env('MIDTRANS_CLIENT_KEY') }}"></script>
+></script>
 
   <style>
     :root {
@@ -147,5 +146,6 @@
   </footer>
 
   <script src="{{ asset('assets/js/main.js') }}"></script>
+  
 </body>
 </html>

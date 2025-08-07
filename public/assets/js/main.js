@@ -107,17 +107,17 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                 </div>
             </div>`;
-        
+
         const form = document.getElementById('form-pembayaran');
         form.addEventListener('submit', function(e) {
             e.preventDefault();
             const formData = {
                 kelasId: kelasId,
-                nama: document.getElementById('nama-lengkap').value,
+                name: document.getElementById('nama-lengkap').value,
                 email: document.getElementById('email').value,
                 whatsapp: document.getElementById('whatsapp').value,
             };
-            
+
             fetch('/api/payment/create', {
                 method: 'POST',
                 headers: {
@@ -128,8 +128,24 @@ document.addEventListener('DOMContentLoaded', function() {
             })
             .then(response => response.json())
             .then(data => {
-                if (data.invoice_url) {
-                    window.location.href = data.invoice_url;
+                if (data.snap_token) {
+                    window.snap.pay(data.snap_token, {
+                        onSuccess: function(result){
+                            alert("Pembayaran berhasil!");
+                            console.log(result);
+                        },
+                        onPending: function(result){
+                            alert("Menunggu pembayaran.");
+                            console.log(result);
+                        },
+                        onError: function(result){
+                            alert("Terjadi kesalahan.");
+                            console.error(result);
+                        },
+                        onClose: function(){
+                            alert("Kamu menutup popup pembayaran.");
+                        }
+                    });
                 } else {
                     alert('Gagal membuat transaksi: ' + (data.error || 'Silakan cek kembali data Anda.'));
                 }
@@ -141,16 +157,12 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // --- KODE BARU UNTUK SMOOTH SCROLL TOMBOL BERANDA ---
+    // --- SMOOTH SCROLL TOMBOL NAV BERANDA ---
     const navBeranda = document.getElementById('nav-beranda');
     if (navBeranda) {
         navBeranda.addEventListener('click', function(event) {
-            // Cek apakah kita sedang berada di halaman utama
             if (window.location.pathname === '/') {
-                // Hentikan aksi default link (agar tidak me-reload halaman)
                 event.preventDefault();
-
-                // Lakukan scroll mulus ke bagian paling atas halaman
                 window.scrollTo({
                     top: 0,
                     behavior: 'smooth'
@@ -158,5 +170,4 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
-    // ---------------------------------------------------
 });

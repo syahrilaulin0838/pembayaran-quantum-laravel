@@ -11,7 +11,7 @@
         </a>
         <nav>
             <a href="{{ url('/') }}">Beranda</a>
-            <a href="kelas.html">Semua Kelas</a>
+            <a href="{{ asset('assets/') }}">Semua Kelas</a>
         </nav>
     </div>
 </header>
