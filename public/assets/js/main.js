@@ -52,6 +52,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         detailContainer.innerHTML = `
             <section class="kelas-hero">
+                <a href="/" class="btn-secondary">← Beranda</a>
                 <h1>${kelas.judul}</h1>
                 <p class="kelas-tagline">${kelas.tagline}</p>
             </section>
@@ -75,12 +76,17 @@ document.addEventListener('DOMContentLoaded', function () {
                     </div>
                 </div>
             </div>`;
+
+        // Tambahkan efek animasi fade-in
+        detailContainer.classList.add('fade-in');
+        setTimeout(() => detailContainer.classList.add('show'), 50);
     }
 
     // === HALAMAN PEMBAYARAN ===
     if (paymentContainer && kelas) {
         paymentContainer.innerHTML = `
             <div class="kelas-hero">
+                <a href="/" class="btn-secondary">← Beranda</a>
                 <h1>Konfirmasi & Pembayaran</h1>
             </div>
             <div class="layout-pembayaran">
@@ -114,6 +120,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 </div>
             </div>`;
 
+        // Animasi fade-in
+        paymentContainer.classList.add('fade-in');
+        setTimeout(() => paymentContainer.classList.add('show'), 50);
+
         const form = document.getElementById('form-pembayaran');
         form.addEventListener('submit', function (e) {
             e.preventDefault();
@@ -144,4 +154,15 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     }
+
+    // Efek fade-out saat klik tombol beranda
+    document.addEventListener('click', function (e) {
+        if (e.target.matches('.btn-secondary')) {
+            e.preventDefault();
+            document.body.classList.add('fade-out');
+            setTimeout(() => {
+                window.location.href = e.target.href;
+            }, 300);
+        }
+    });
 });
