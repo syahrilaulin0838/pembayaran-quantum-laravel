@@ -8,49 +8,44 @@ use Illuminate\Support\Str;
 
 class CheckoutController extends Controller
 {
-    /**
-     * Menampilkan halaman form checkout.
-     */
-    public function show()
+    public function show(Request $request)
     {
-        // Nama file view: resources/views/checkout.blade.php
-        return view('checkout');
+        $kelasId = $request->query('id');
+        $nama = $request->query('nama');
+        $email = $request->query('email');
+        $whatsapp = $request->query('whatsapp');
+
+        return view('checkout', compact('kelasId', 'nama', 'email', 'whatsapp'));
     }
 
-    /**
-     * Memproses data dari form checkout.
-     */
     public function process(Request $request)
     {
-        // 1. Validasi input dari form
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email',
-            'whatsapp' => 'required|string',
+            'whatsapp' => 'required|string|max:20',
         ]);
 
-        // 2. Buat transaksi baru di database
+        $amount = 800000;
+        $kelasId = $request->input('kelas_id', 'webdev');
+
         $transaction = Transaction::create([
-            'order_id' => 'QUANTUM-' . Str::upper(Str::random(8)), // Membuat ID unik contoh: QUANTUM-A1B2C3D4
+            'order_id' => 'QT-' . time() . Str::upper(Str::random(4)),
             'name' => $request->name,
             'email' => $request->email,
-            'whatsapp' => $request->whatsapp,
-            'course_name' => 'Kelas Online quantum telecommunication', // Bisa juga diambil dari form jika dinamis
-            'amount' => 800000,
+            'phone' => $request->input('whatsapp'), // ✅ disimpan ke kolom phone
+            'course_id' => $kelasId,
+            'amount' => $amount,
             'status' => 'pending',
         ]);
 
-        // 3. Arahkan pengguna ke halaman instruksi dengan membawa data transaksi
-        return redirect()->route('checkout.instruction', $transaction);
+        return redirect()->route('checkout.instruction', ['transaction' => $transaction->order_id]);
     }
 
-    /**
-     * Menampilkan halaman instruksi pembayaran.
-     */
-    public function instruction(Transaction $transaction)
+    public function instruction($orderId)
     {
-        // Laravel akan otomatis mencari transaksi berdasarkan order_id dari URL
-        // Nama file view: resources/views/instruction.blade.php
+        $transaction = Transaction::where('order_id', $orderId)->firstOrFail();
+
         return view('instruction', compact('transaction'));
     }
 }

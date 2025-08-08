@@ -26,7 +26,7 @@
 
         .card-header {
             padding: 1.5rem 2rem;
-            background-color: #f8fafc;
+            background-color: #0f3fb9ff;
             border-bottom: 1px solid var(--border-color);
         }
 

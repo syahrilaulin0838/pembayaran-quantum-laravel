@@ -1,6 +1,5 @@
 // Aset data untuk semua kelas kita
 const dataSemuaKelas = {
-    // Data untuk Kelas Online
     webdev: {
         judul: "Kelas Online quantum telecomunication",
         tagline: "Bangun pondasi karir digital Anda dari mana saja, kapan saja.",
@@ -17,7 +16,6 @@ const dataSemuaKelas = {
             { modul: "4: Konsultasi Bebas di Luar Jam Belajar:", detail: "Di luar jam belajar, peserta diperbolehkan berkonsultasi secara bebas terkait materi, tugas, atau kasus yang dihadapi.." }
         ]
     },
-    // Data untuk Kelas Offline
     datasci: {
         judul: "Kelas Offline Data Science",
         tagline: "Pengalaman belajar tatap muka yang intensif dan kolaboratif.",
@@ -29,15 +27,14 @@ const dataSemuaKelas = {
         gambar: "/assets/img/kelas-offline.jpg",
         silabus: [
             { modul: "1: Materi disampaikan dalam kelas tatap muka", detail: "Pembelajaran dilakukan secara langsung (offline) di dalam kelas bersama instruktur, bukan melalui online atau daring." },
-            { modul: "2: Teori 30% Praktik 70%", detail: "Materi tidak hanya disampaikan melalui penjelasan teori, tapi lebih banyak diarahkan pada praktik langsung. Misalnya, setelah penjelasan konsep, peserta langsung mengerjakan latihan, simulasi, atau proyek kecil." },
-            { modul: "3: Durasi Belajar 8 jam", detail: "Setiap sesi pembelajaran berlangsung selama 8 jam penuh dalam sehari, dengan jeda istirahat sesuai kebutuhan (biasanya ada break siang dan istirahat singkat)." },
-            { modul: "4: Selesai pembelajaran bebas praktik", detail: "Setelah program pembelajaran utama selesai, peserta diperbolehkan (dan difasilitasi) untuk tetap datang dan menggunakan tempat atau peralatan untuk berlatih sendiri tanpa dipungut biaya tambahan." }
+            { modul: "2: Teori 30% Praktik 70%", detail: "Materi tidak hanya disampaikan melalui penjelasan teori, tapi lebih banyak diarahkan pada praktik langsung." },
+            { modul: "3: Durasi Belajar 8 jam", detail: "Setiap sesi pembelajaran berlangsung selama 8 jam penuh dalam sehari." },
+            { modul: "4: Selesai pembelajaran bebas praktik", detail: "Peserta diperbolehkan untuk tetap datang dan berlatih setelah program selesai." }
         ]
     }
 };
 
-// Fungsi ini dijalankan ketika halaman dimuat
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     const params = new URLSearchParams(window.location.search);
     const kelasId = params.get('id');
     const kelas = dataSemuaKelas[kelasId];
@@ -45,7 +42,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const detailContainer = document.getElementById('detail-kelas-content');
     const paymentContainer = document.getElementById('konten-pembayaran');
 
-    // === LOGIKA UNTUK HALAMAN DETAIL KELAS ===
+    // === DETAIL KELAS ===
     if (detailContainer && kelas) {
         let silabusHTML = '<div class="accordion-container">';
         kelas.silabus.forEach(item => {
@@ -80,7 +77,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>`;
     }
 
-    // === LOGIKA UNTUK HALAMAN PEMBAYARAN ===
+    // === HALAMAN PEMBAYARAN ===
     if (paymentContainer && kelas) {
         paymentContainer.innerHTML = `
             <div class="kelas-hero">
@@ -90,83 +87,60 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="form-pembayaran">
                     <h3>Lengkapi Data Diri</h3>
                     <form id="form-pembayaran">
-                        <div class="form-group"><label for="nama-lengkap">Nama Lengkap</label><input type="text" id="nama-lengkap" name="nama" required></div>
-                        <div class="form-group"><label for="email">Alamat Email</label><input type="email" id="email" name="email" required></div>
-                        <div class="form-group"><label for="whatsapp">Nomor WhatsApp</label><input type="tel" id="whatsapp" name="whatsapp" required></div>
+                        <div class="form-group">
+                            <label for="nama-lengkap">Nama Lengkap</label>
+                            <input type="text" id="nama-lengkap" name="nama" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Alamat Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="whatsapp">Nomor WhatsApp</label>
+                            <input type="tel" id="whatsapp" name="whatsapp" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Lanjutkan Pembayaran</button>
                     </form>
                 </div>
                 <div class="ringkasan-pembayaran">
                     <div class="info-card">
-                         <img src="${kelas.gambar}" alt="${kelas.judul}" class="info-card-img">
-                         <div class="info-card-body">
+                        <img src="${kelas.gambar}" alt="${kelas.judul}" class="info-card-img">
+                        <div class="info-card-body">
                             <h3>Ringkasan Pesanan</h3>
                             <p><strong>Kelas:</strong><br>${kelas.judul}</p>
                             <div class="info-item harga">${kelas.harga}</div>
-                            <button type="submit" form="form-pembayaran" class="btn btn-primary btn-block">Lanjutkan Pembayaran</button>
-                         </div>
+                        </div>
                     </div>
                 </div>
             </div>`;
 
         const form = document.getElementById('form-pembayaran');
-        form.addEventListener('submit', function(e) {
+        form.addEventListener('submit', function (e) {
             e.preventDefault();
-            const formData = {
-                kelasId: kelasId,
-                name: document.getElementById('nama-lengkap').value,
-                email: document.getElementById('email').value,
-                whatsapp: document.getElementById('whatsapp').value,
-            };
 
-            fetch('/api/payment/create', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json',
-                },
-                body: JSON.stringify(formData),
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.snap_token) {
-                    window.snap.pay(data.snap_token, {
-                        onSuccess: function(result){
-                            alert("Pembayaran berhasil!");
-                            console.log(result);
-                        },
-                        onPending: function(result){
-                            alert("Menunggu pembayaran.");
-                            console.log(result);
-                        },
-                        onError: function(result){
-                            alert("Terjadi kesalahan.");
-                            console.error(result);
-                        },
-                        onClose: function(){
-                            alert("Kamu menutup popup pembayaran.");
-                        }
-                    });
-                } else {
-                    alert('Gagal membuat transaksi: ' + (data.error || 'Silakan cek kembali data Anda.'));
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert('Terjadi kesalahan koneksi ke server. Pastikan server Laravel berjalan.');
-            });
+            const nama = document.getElementById('nama-lengkap').value;
+            const email = document.getElementById('email').value;
+            const whatsapp = document.getElementById('whatsapp').value;
+
+            // Redirect ke halaman checkout manual
+            const query = new URLSearchParams({
+                id: kelasId,
+                nama: nama,
+                email: email,
+                whatsapp: whatsapp
+            }).toString();
+
+            window.location.href = `/checkout?${query}`;
         });
     }
 
-    // --- SMOOTH SCROLL TOMBOL NAV BERANDA ---
+    // Smooth scroll nav beranda
     const navBeranda = document.getElementById('nav-beranda');
     if (navBeranda) {
-        navBeranda.addEventListener('click', function(event) {
+        navBeranda.addEventListener('click', function (event) {
             if (window.location.pathname === '/') {
                 event.preventDefault();
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         });
     }
